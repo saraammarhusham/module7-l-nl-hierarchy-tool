@@ -1,0 +1,1823 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 7 Teaching Tool · L, NL & Hierarchy Theorems</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --ink: #18212f;
+      --muted: #5f6b7a;
+      --line: #d8dee8;
+      --soft: #eef2f7;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
+      --shadow: 0 18px 42px rgba(20, 32, 50, 0.10);
+      --radius: 8px;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, #ffffff 0, var(--bg) 220px),
+        var(--bg);
+      font-family: var(--sans);
+      line-height: 1.45;
+    }
+
+    button, input { font: inherit; }
+
+    .app {
+      width: min(1180px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 24px 0 28px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      padding: 18px 0 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      margin: 0 0 6px;
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 4px;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 780px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .progress-wrap {
+      min-width: 240px;
+      padding: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 22px rgba(20, 32, 50, 0.06);
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      height: 8px;
+      margin-top: 9px;
+      overflow: hidden;
+      background: var(--soft);
+      border-radius: 999px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      border-radius: inherit;
+      transition: width 180ms ease;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(88px, 1fr));
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    .tab {
+      min-height: 48px;
+      padding: 8px 10px;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: left;
+      transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .tab:hover { transform: translateY(-1px); border-color: #aab6c6; }
+
+    .tab.active {
+      color: #0f2762;
+      background: var(--blue-soft);
+      border-color: #93b4f6;
+    }
+
+    main {
+      min-height: 620px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      padding: clamp(20px, 3vw, 34px);
+    }
+
+    .slide.active { display: block; }
+
+    .slide-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .slide-number {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--ink);
+      border-radius: 50%;
+      font-weight: 900;
+    }
+
+    h2 {
+      margin-bottom: 8px;
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 840px;
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .panel {
+      padding: 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .panel.tint-blue { background: #f8fbff; border-color: #bfd2f8; }
+    .panel.tint-green { background: #f7fdf9; border-color: #b9e6c8; }
+    .panel.tint-amber { background: #fffaf0; border-color: #f2d48a; }
+    .panel.tint-violet { background: #fbf9ff; border-color: #d8c8fb; }
+    .panel.tint-red { background: #fff8f8; border-color: #f2b6b6; }
+
+    h3 {
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+      letter-spacing: 0;
+    }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    ul.clean li { margin: 7px 0; }
+
+    .math, code {
+      font-family: var(--mono);
+      font-size: 0.96em;
+    }
+
+    .chain {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding: 16px;
+      background: #f9fbff;
+      border: 1px solid #cdd8ea;
+      border-radius: var(--radius);
+    }
+
+    .chain-text {
+      margin: 0 0 10px;
+      padding: 10px 12px;
+      color: #0f2762;
+      background: var(--blue-soft);
+      border: 1px solid #b5cbf5;
+      border-radius: var(--radius);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .class-pill {
+      min-width: 82px;
+      padding: 10px 12px;
+      color: #172033;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      text-align: center;
+      font-family: var(--mono);
+      font-weight: 900;
+      box-shadow: 0 5px 12px rgba(20, 32, 50, 0.05);
+    }
+
+    .subset {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .known { color: var(--green); background: var(--green-soft); }
+    .open { color: var(--red); background: var(--red-soft); }
+    .theorem { color: var(--violet); background: var(--violet-soft); }
+    .note { color: var(--amber); background: var(--amber-soft); }
+
+    .mini-def {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .mini-def div {
+      min-height: 104px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .mini-def strong {
+      display: block;
+      margin-bottom: 5px;
+      font-family: var(--mono);
+      font-size: 1.05rem;
+    }
+
+    .mini-def span { color: var(--muted); font-size: 0.9rem; }
+
+    .exam-section {
+      margin-top: 18px;
+      padding: 16px;
+      background: #f8fbff;
+      border: 1px solid #bfd2f8;
+      border-radius: var(--radius);
+    }
+
+    .exam-section summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      cursor: pointer;
+      color: #0f2762;
+      font-weight: 900;
+      list-style: none;
+    }
+
+    .exam-section summary::-webkit-details-marker { display: none; }
+
+    .exam-section summary::after {
+      content: "+";
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      color: #fff;
+      background: var(--blue);
+      border-radius: 50%;
+      font-family: var(--mono);
+      font-weight: 900;
+    }
+
+    .exam-section[open] summary::after { content: "−"; }
+
+    .exam-note {
+      margin: 12px 0 14px;
+      padding: 10px 12px;
+      color: #714704;
+      background: var(--amber-soft);
+      border: 1px solid #efd181;
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      font-weight: 750;
+    }
+
+    .exam-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .exam-card {
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .exam-card h3 {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .exam-card h3 span:first-child {
+      font-family: var(--mono);
+      font-size: 1.02rem;
+    }
+
+    .exam-card h3 span:last-child {
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 850;
+      text-transform: uppercase;
+    }
+
+    .exam-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .exam-actions .btn {
+      min-height: 34px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    .proof-panel,
+    .intuition-panel {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+    }
+
+    .proof-panel {
+      background: #fbfdff;
+      border: 1px solid #d8e5f8;
+    }
+
+    .intuition-panel {
+      color: #14532d;
+      background: var(--green-soft);
+      border: 1px solid #a7ddb8;
+      font-weight: 750;
+    }
+
+    .proof-panel ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .proof-panel li { margin: 4px 0; }
+
+    .copy-status {
+      min-height: 18px;
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .widget {
+      margin-top: 16px;
+      padding: 16px;
+      background: #fcfdff;
+      border: 1px solid #cfd9e8;
+      border-radius: var(--radius);
+    }
+
+    .widget-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .widget-title h3 { margin: 0; }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0 0;
+    }
+
+    .btn {
+      min-height: 38px;
+      padding: 8px 13px;
+      color: #fff;
+      background: var(--blue);
+      border: 1px solid var(--blue);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 850;
+    }
+
+    .btn.secondary {
+      color: var(--ink);
+      background: #fff;
+      border-color: var(--line);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    .memory-system {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .tape {
+      display: grid;
+      gap: 8px;
+    }
+
+    .tape-label {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .input-cells,
+    .work-cells {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .cell {
+      min-height: 34px;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .cell.reading {
+      color: #0f2762;
+      background: var(--blue-soft);
+      border-color: #93b4f6;
+    }
+
+    .cell.used {
+      color: #14532d;
+      background: var(--green-soft);
+      border-color: #83cf9e;
+    }
+
+    .meter {
+      height: 18px;
+      overflow: hidden;
+      background: #e8edf5;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+      border-radius: inherit;
+      transition: width 160ms ease;
+    }
+
+    .readout {
+      min-height: 132px;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .readout strong { color: var(--ink); }
+
+    .path-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 1fr) 300px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .edge {
+      stroke: #98a7bb;
+      stroke-width: 3;
+      marker-end: url(#arrow);
+    }
+
+    .edge.live { stroke: var(--blue); }
+
+    .node circle {
+      fill: #fff;
+      stroke: #8da0b8;
+      stroke-width: 3;
+      transition: fill 150ms ease, stroke 150ms ease;
+    }
+
+    .node text {
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 900;
+      fill: var(--ink);
+      pointer-events: none;
+    }
+
+    .node.current circle { fill: var(--blue-soft); stroke: var(--blue); }
+    .node.target circle { fill: var(--green-soft); stroke: var(--green); }
+    .node.visited circle { fill: #eef2f7; stroke: #64748b; }
+    .node.dead circle { fill: var(--red-soft); stroke: var(--red); }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .choice {
+      min-height: 36px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-weight: 850;
+    }
+
+    .choice:hover { border-color: var(--blue); }
+
+    .store-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .store-box div {
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .store-box span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .store-box strong {
+      display: block;
+      margin-top: 2px;
+      font-family: var(--mono);
+      font-size: 1.2rem;
+    }
+
+    .config-graph {
+      display: grid;
+      gap: 10px;
+    }
+
+    .config-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .config-node {
+      flex: 1;
+      min-width: 0;
+      padding: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      font-weight: 850;
+      text-align: center;
+    }
+
+    .config-arrow {
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .count-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 1fr) 320px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .reachable-list {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+
+    .reachable {
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-weight: 900;
+    }
+
+    .reachable.on {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: #86cc9b;
+    }
+
+    .reachable.target-missing {
+      color: var(--red);
+      background: var(--red-soft);
+      border-color: #f1a7a7;
+    }
+
+    .step-strip {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .step-dot {
+      min-height: 34px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .step-dot.active {
+      color: #0f2762;
+      background: var(--blue-soft);
+      border-color: #93b4f6;
+    }
+
+    .diag-wrap {
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .diag-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .diag-table th,
+    .diag-table td {
+      min-width: 86px;
+      height: 54px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      text-align: center;
+      font-family: var(--mono);
+      font-weight: 850;
+    }
+
+    .diag-table th {
+      color: var(--muted);
+      background: #f2f5f9;
+      font-size: 0.82rem;
+    }
+
+    .diag-table td.diagonal {
+      outline: 3px solid var(--blue);
+      outline-offset: -3px;
+      background: var(--blue-soft);
+    }
+
+    .diag-table td.flip {
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .separation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .sep {
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .sep strong {
+      display: block;
+      margin-bottom: 4px;
+      font-family: var(--mono);
+      font-size: 1.1rem;
+    }
+
+    .summary-list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .summary-card {
+      min-height: 178px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .summary-card .num {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      color: #fff;
+      background: var(--ink);
+      border-radius: 50%;
+      font-weight: 900;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .nav .btn {
+      min-width: 112px;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 960px) {
+      header,
+      .slide-head,
+      .grid,
+      .grid.three,
+      .memory-system,
+      .path-layout,
+      .count-layout,
+      .separation-grid,
+      .summary-list {
+        grid-template-columns: 1fr;
+      }
+
+      .tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .mini-def {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .exam-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .app { width: min(100vw - 20px, 1180px); padding-top: 10px; }
+      header { padding-top: 12px; }
+      .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mini-def { grid-template-columns: 1fr; }
+      .input-cells, .work-cells { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .reachable-list { grid-template-columns: repeat(3, 1fr); }
+      .step-strip { grid-template-columns: repeat(4, 1fr); }
+      .nav { align-items: stretch; }
+      .nav .btn { flex: 1; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <p class="kicker">Module 7 teaching tool</p>
+        <h1>L, NL & Hierarchy Theorems</h1>
+        <p class="subtitle">A slide-style guide for explaining tiny memory, reachability, complement closure, and why more resources eventually give more power.</p>
+      </div>
+      <div class="progress-wrap" aria-label="Progress">
+        <div class="progress-text">
+          <span id="progressLabel">Slide 1 of 8</span>
+          <span id="progressPercent">13%</span>
+        </div>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Slides">
+      <button class="tab active" data-slide="0">1. Overview</button>
+      <button class="tab" data-slide="1">2. L and NL</button>
+      <button class="tab" data-slide="2">3. PATH ∈ NL</button>
+      <button class="tab" data-slide="3">4. NL-complete</button>
+      <button class="tab" data-slide="4">5. NL = coNL</button>
+      <button class="tab" data-slide="5">6. Hierarchy</button>
+      <button class="tab" data-slide="6">7. Separations</button>
+      <button class="tab" data-slide="7">8. Summary</button>
+    </nav>
+
+    <main>
+      <section class="slide active">
+        <div class="slide-head">
+          <div>
+            <h2>Complexity Class Overview</h2>
+            <p class="lead">Complexity classes are buckets of problems, sorted by how much time or memory an algorithm may use.</p>
+          </div>
+          <div class="slide-number">1</div>
+        </div>
+
+        <p class="chain-text math">L ⊆ NL ⊆ P ⊆ NP ⊆ PSPACE ⊆ EXPTIME ⊆ EXPSPACE</p>
+        <div class="chain" aria-label="Complexity class chain">
+          <div class="class-pill">L</div><div class="subset">⊆</div>
+          <div class="class-pill">NL</div><div class="subset">⊆</div>
+          <div class="class-pill">P</div><div class="subset">⊆</div>
+          <div class="class-pill">NP</div><div class="subset">⊆</div>
+          <div class="class-pill">PSPACE</div><div class="subset">⊆</div>
+          <div class="class-pill">EXPTIME</div><div class="subset">⊆</div>
+          <div class="class-pill">EXPSPACE</div>
+        </div>
+
+        <div class="mini-def">
+          <div><strong>L</strong><span>Deterministic algorithms using only tiny memory: <span class="math">O(log n)</span> work space.</span></div>
+          <div><strong>NL</strong><span>Like L, but the machine may guess. One accepting guess path is enough.</span></div>
+          <div><strong>P</strong><span>Problems solvable in polynomial time. This is the usual "efficient" class.</span></div>
+          <div><strong>NP</strong><span>Problems where a proposed solution can be checked in polynomial time.</span></div>
+          <div><strong>PSPACE</strong><span>Problems solvable with polynomial memory, even if time is huge.</span></div>
+          <div><strong>EXPTIME</strong><span>Problems solvable in exponential time.</span></div>
+          <div><strong>EXPSPACE</strong><span>Problems solvable with exponential memory.</span></div>
+          <div><strong>Theme</strong><span>More resources allow at least as many problems. Sometimes we can prove strictly more.</span></div>
+        </div>
+
+        <div class="grid three" style="margin-top:18px;">
+          <div class="panel tint-green">
+            <h3>Known</h3>
+            <ul class="clean">
+              <li><span class="math">L ⊆ NL ⊆ P</span></li>
+              <li><span class="math">P ⊆ NP ⊆ PSPACE</span></li>
+              <li><span class="math">PSPACE ⊆ EXPTIME ⊆ EXPSPACE</span></li>
+            </ul>
+          </div>
+          <div class="panel tint-red">
+            <h3>Open</h3>
+            <ul class="clean">
+              <li>Is <span class="math">L = NL</span>?</li>
+              <li>Is <span class="math">P = NP</span>?</li>
+              <li>Is <span class="math">NP = PSPACE</span>?</li>
+              <li>Is <span class="math">PSPACE = EXPTIME</span>?</li>
+            </ul>
+          </div>
+          <div class="panel tint-violet">
+            <h3>Hierarchy Theorems Prove</h3>
+            <ul class="clean">
+              <li><span class="math">L ⊊ PSPACE</span></li>
+              <li><span class="math">P ⊊ EXPTIME</span></li>
+              <li><span class="math">PSPACE ⊊ EXPSPACE</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="exam-section">
+          <summary>Exam Proofs for Complexity Class Containments</summary>
+          <p class="exam-note">These are short 4–5 line proofs suitable for exams. Memorize the idea, not just the wording.</p>
+          <div class="exam-grid">
+            <article class="exam-card" data-title="L ⊆ NL">
+              <h3><span>L ⊆ NL</span><span>containment</span></h3>
+              <div class="exam-actions">
+                <button class="btn secondary proof-toggle" type="button">Show Proof</button>
+                <button class="btn secondary intuition-toggle" type="button">Show Intuition</button>
+                <button class="btn copy-proof" type="button">Copy Exam Proof</button>
+              </div>
+              <div class="proof-panel" hidden>
+                <ol>
+                  <li>Let <span class="math">A ∈ L</span>.</li>
+                  <li>Then <span class="math">A</span> is decided by a deterministic TM using <span class="math">O(log n)</span> space.</li>
+                  <li>A nondeterministic TM can simulate it by making no nondeterministic choices.</li>
+                  <li>It uses the same logarithmic space.</li>
+                  <li>Therefore <span class="math">A ∈ NL</span>.</li>
+                </ol>
+              </div>
+              <div class="intuition-panel" hidden>Key Idea: <span class="math">NL</span> has everything <span class="math">L</span> has, plus guessing.</div>
+              <div class="copy-status" aria-live="polite"></div>
+            </article>
+
+            <article class="exam-card" data-title="NL ⊆ P">
+              <h3><span>NL ⊆ P</span><span>containment</span></h3>
+              <div class="exam-actions">
+                <button class="btn secondary proof-toggle" type="button">Show Proof</button>
+                <button class="btn secondary intuition-toggle" type="button">Show Intuition</button>
+                <button class="btn copy-proof" type="button">Copy Exam Proof</button>
+              </div>
+              <div class="proof-panel" hidden>
+                <ol>
+                  <li>Let <span class="math">A ∈ NL</span>.</li>
+                  <li>Then <span class="math">A</span> is decided using logarithmic space.</li>
+                  <li>A log-space machine has only polynomially many configurations.</li>
+                  <li>A deterministic machine checks reachability in the configuration graph in polynomial time.</li>
+                  <li>Therefore <span class="math">A ∈ P</span>.</li>
+                </ol>
+              </div>
+              <div class="intuition-panel" hidden>Key Idea: Log space means polynomially many configurations.</div>
+              <div class="copy-status" aria-live="polite"></div>
+            </article>
+
+            <article class="exam-card" data-title="P ⊆ NP">
+              <h3><span>P ⊆ NP</span><span>containment</span></h3>
+              <div class="exam-actions">
+                <button class="btn secondary proof-toggle" type="button">Show Proof</button>
+                <button class="btn secondary intuition-toggle" type="button">Show Intuition</button>
+                <button class="btn copy-proof" type="button">Copy Exam Proof</button>
+              </div>
+              <div class="proof-panel" hidden>
+                <ol>
+                  <li>Let <span class="math">A ∈ P</span>.</li>
+                  <li>Then <span class="math">A</span> is decided in polynomial time by a deterministic TM.</li>
+                  <li>A nondeterministic TM can simply behave deterministically and make no guesses.</li>
+                  <li>The running time remains polynomial.</li>
+                  <li>Therefore <span class="math">A ∈ NP</span>.</li>
+                </ol>
+              </div>
+              <div class="intuition-panel" hidden>Key Idea: Deterministic machines are a special case of nondeterministic machines.</div>
+              <div class="copy-status" aria-live="polite"></div>
+            </article>
+
+            <article class="exam-card" data-title="NP ⊆ PSPACE">
+              <h3><span>NP ⊆ PSPACE</span><span>containment</span></h3>
+              <div class="exam-actions">
+                <button class="btn secondary proof-toggle" type="button">Show Proof</button>
+                <button class="btn secondary intuition-toggle" type="button">Show Intuition</button>
+                <button class="btn copy-proof" type="button">Copy Exam Proof</button>
+              </div>
+              <div class="proof-panel" hidden>
+                <ol>
+                  <li>Let <span class="math">A ∈ NP</span>.</li>
+                  <li>Then <span class="math">A</span> is decided by a nondeterministic polynomial-time TM.</li>
+                  <li>Each computation branch uses only polynomial space.</li>
+                  <li>A deterministic TM simulates all branches one at a time while reusing memory.</li>
+                  <li>Therefore <span class="math">A ∈ PSPACE</span>.</li>
+                </ol>
+              </div>
+              <div class="intuition-panel" hidden>Key Idea: Reuse memory, even if the simulation takes exponential time.</div>
+              <div class="copy-status" aria-live="polite"></div>
+            </article>
+
+            <article class="exam-card" data-title="PSPACE ⊆ EXPTIME">
+              <h3><span>PSPACE ⊆ EXPTIME</span><span>containment</span></h3>
+              <div class="exam-actions">
+                <button class="btn secondary proof-toggle" type="button">Show Proof</button>
+                <button class="btn secondary intuition-toggle" type="button">Show Intuition</button>
+                <button class="btn copy-proof" type="button">Copy Exam Proof</button>
+              </div>
+              <div class="proof-panel" hidden>
+                <ol>
+                  <li>Let <span class="math">A ∈ PSPACE</span>.</li>
+                  <li>Then <span class="math">A</span> is decided using polynomial space.</li>
+                  <li>A polynomial-space machine has only exponentially many configurations.</li>
+                  <li>It can visit each configuration at most once before repeating.</li>
+                  <li>Therefore <span class="math">A ∈ EXPTIME</span>.</li>
+                </ol>
+              </div>
+              <div class="intuition-panel" hidden>Key Idea: Polynomial space means exponentially many possible configurations.</div>
+              <div class="copy-status" aria-live="polite"></div>
+            </article>
+
+            <article class="exam-card" data-title="EXPTIME ⊆ EXPSPACE">
+              <h3><span>EXPTIME ⊆ EXPSPACE</span><span>containment</span></h3>
+              <div class="exam-actions">
+                <button class="btn secondary proof-toggle" type="button">Show Proof</button>
+                <button class="btn secondary intuition-toggle" type="button">Show Intuition</button>
+                <button class="btn copy-proof" type="button">Copy Exam Proof</button>
+              </div>
+              <div class="proof-panel" hidden>
+                <ol>
+                  <li>Let <span class="math">A ∈ EXPTIME</span>.</li>
+                  <li>Then <span class="math">A</span> is decided in exponential time.</li>
+                  <li>A machine can use at most one new tape cell per step.</li>
+                  <li>So it uses at most exponential space.</li>
+                  <li>Therefore <span class="math">A ∈ EXPSPACE</span>.</li>
+                </ol>
+              </div>
+              <div class="intuition-panel" hidden>Key Idea: Time is always an upper bound on space used.</div>
+              <div class="copy-status" aria-live="polite"></div>
+            </article>
+          </div>
+        </details>
+      </section>
+
+      <section class="slide">
+        <div class="slide-head">
+          <div>
+            <h2>L and NL</h2>
+            <p class="lead">The input can be huge, but the counted memory is tiny. Think: a few pointers, counters, and symbols.</p>
+          </div>
+          <div class="slide-number">2</div>
+        </div>
+
+        <div class="grid">
+          <div class="panel tint-blue">
+            <h3><span class="math">L</span> means deterministic log-space</h3>
+            <ul class="clean">
+              <li>The machine has no guessing.</li>
+              <li>It may read the input many times.</li>
+              <li>Its work tape is limited to <span class="math">O(log n)</span> cells.</li>
+              <li>Baby example: keep two small pointers and compare symbols.</li>
+            </ul>
+          </div>
+          <div class="panel tint-green">
+            <h3><span class="math">NL</span> means nondeterministic log-space</h3>
+            <ul class="clean">
+              <li>The machine may guess a choice.</li>
+              <li>If some guess path accepts, the input is accepted.</li>
+              <li>Every branch still gets only <span class="math">O(log n)</span> space.</li>
+              <li>Baby example: guess a path through a graph using one current vertex.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-title">
+            <h3>Interactive Memory Visual</h3>
+            <span class="badge theorem">input tape read-only · work tape counted</span>
+          </div>
+          <div class="memory-system">
+            <div>
+              <div class="tape">
+                <div class="tape-label"><span>Input tape</span><span>read-only, not counted as work space</span></div>
+                <div class="input-cells" id="inputCells"></div>
+              </div>
+              <div class="tape" style="margin-top:14px;">
+                <div class="tape-label"><span>Work tape</span><span>counted memory: <span class="math">O(log n)</span></span></div>
+                <div class="work-cells" id="workCells"></div>
+              </div>
+            </div>
+            <div class="readout">
+              <p><strong>Input size:</strong> <span id="nValue">16</span></p>
+              <p><strong>Allowed work cells:</strong> about <span id="logValue">4</span> because <span class="math">log₂(n)</span> is small.</p>
+              <div class="meter" aria-label="Used space meter"><span id="spaceMeter"></span></div>
+              <p id="memoryMessage" style="margin-top:12px;">The machine is reading one input cell and using only a few work cells.</p>
+              <div class="control-row">
+                <label for="sizeSlider"><strong>n</strong></label>
+                <input id="sizeSlider" type="range" min="8" max="64" step="8" value="16">
+                <button class="btn secondary" id="memoryStep">Move pointers</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-head">
+          <div>
+            <h2><span class="math">PATH ∈ NL</span></h2>
+            <p class="lead"><strong>PATH:</strong> given a directed graph <span class="math">G</span> and vertices <span class="math">s,t</span>, is there a path from <span class="math">s</span> to <span class="math">t</span>?</p>
+          </div>
+          <div class="slide-number">3</div>
+        </div>
+
+        <div class="path-layout">
+          <div class="widget" style="margin-top:0;">
+            <div class="widget-title">
+              <h3>Guess Next Vertex</h3>
+              <span class="badge note">stores current vertex + step counter</span>
+            </div>
+            <svg viewBox="0 0 620 360" role="img" aria-label="Directed graph for PATH">
+              <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L9,3 z" fill="#98a7bb"></path>
+                </marker>
+              </defs>
+              <line class="edge" data-edge="S,A" x1="92" y1="178" x2="198" y2="92"></line>
+              <line class="edge" data-edge="S,B" x1="92" y1="184" x2="199" y2="262"></line>
+              <line class="edge" data-edge="A,C" x1="245" y1="90" x2="368" y2="95"></line>
+              <line class="edge" data-edge="A,D" x1="242" y1="105" x2="365" y2="245"></line>
+              <line class="edge" data-edge="B,D" x1="246" y1="268" x2="365" y2="252"></line>
+              <line class="edge" data-edge="C,T" x1="412" y1="98" x2="522" y2="173"></line>
+              <line class="edge" data-edge="D,T" x1="414" y1="250" x2="522" y2="190"></line>
+              <g class="node current" data-node="S" transform="translate(68 182)"><circle r="28"></circle><text text-anchor="middle" dy="6">s</text></g>
+              <g class="node" data-node="A" transform="translate(222 88)"><circle r="28"></circle><text text-anchor="middle" dy="6">A</text></g>
+              <g class="node" data-node="B" transform="translate(222 272)"><circle r="28"></circle><text text-anchor="middle" dy="6">B</text></g>
+              <g class="node" data-node="C" transform="translate(392 96)"><circle r="28"></circle><text text-anchor="middle" dy="6">C</text></g>
+              <g class="node" data-node="D" transform="translate(392 252)"><circle r="28"></circle><text text-anchor="middle" dy="6">D</text></g>
+              <g class="node target" data-node="T" transform="translate(550 182)"><circle r="28"></circle><text text-anchor="middle" dy="6">t</text></g>
+            </svg>
+            <div class="choices" id="pathChoices"></div>
+            <div class="control-row">
+              <button class="btn secondary" id="pathReset">Reset</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel tint-blue">
+              <h3>Machine memory</h3>
+              <div class="store-box">
+                <div><span>current vertex</span><strong id="currentVertex">s</strong></div>
+                <div><span>step counter</span><strong id="stepCounter">0 / n</strong></div>
+              </div>
+              <p id="pathStatus" style="margin:12px 0 0;">Choose one outgoing edge. That is the nondeterministic guess.</p>
+            </div>
+            <div class="panel" style="margin-top:12px;">
+              <h3>Simple Proof</h3>
+              <ul class="clean">
+                <li><span class="math">PATH ∈ NL</span> because the machine stores current vertex using <span class="math">log n</span> bits.</li>
+                <li>It nondeterministically guesses a neighbor each step.</li>
+                <li>It counts up to <span class="math">n</span> steps using <span class="math">log n</span> bits.</li>
+                <li>If it reaches <span class="math">t</span>, it accepts.</li>
+                <li>Total space is <span class="math">O(log n)</span>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-head">
+          <div>
+            <h2>PATH is NL-complete</h2>
+            <p class="lead">A complete problem is a hardest problem inside the class: solve it, and every problem in the class can be solved through it.</p>
+          </div>
+          <div class="slide-number">4</div>
+        </div>
+
+        <div class="grid">
+          <div class="panel tint-amber">
+            <h3>Complete, in baby words</h3>
+            <ul class="clean">
+              <li><strong>Inside NL:</strong> PATH itself can be solved by an NL machine.</li>
+              <li><strong>NL-hard:</strong> every NL problem can be converted into PATH.</li>
+              <li>So PATH is a central test problem for nondeterministic log-space.</li>
+            </ul>
+          </div>
+          <div class="panel tint-blue">
+            <h3>Log-space reduction, in baby words</h3>
+            <ul class="clean">
+              <li>Convert problem A into problem B.</li>
+              <li>Use only tiny memory while doing the conversion.</li>
+              <li>The output may be large, but the converter's work tape is tiny.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-title">
+            <h3>Configuration Graph</h3>
+            <span class="badge theorem">node = configuration · edge = legal move</span>
+          </div>
+          <div class="config-graph">
+            <div class="config-row">
+              <div class="config-node">start config<br><span class="math">(state q0, heads, work)</span></div>
+              <div class="config-arrow">→</div>
+              <div class="config-node">config 1<br><span class="math">(q, heads, work)</span></div>
+              <div class="config-arrow">→</div>
+              <div class="config-node">config 2<br><span class="math">(q, heads, work)</span></div>
+              <div class="config-arrow">→</div>
+              <div class="config-node">accept config<br><span class="math">(qaccept)</span></div>
+            </div>
+            <div class="config-row">
+              <div class="config-node">branch config<br><span class="math">guess 1</span></div>
+              <div class="config-arrow">↗</div>
+              <div class="config-node">branch config<br><span class="math">guess 2</span></div>
+              <div class="config-arrow">↘</div>
+              <div class="config-node">reject config</div>
+              <div class="config-arrow"> </div>
+              <div class="config-node">not used</div>
+            </div>
+          </div>
+          <p class="hint" style="margin:12px 0 0;">For a fixed input <span class="math">w</span>, the machine's possible snapshots become graph nodes. Accepting means there is a path from the start snapshot to an accepting snapshot.</p>
+        </div>
+
+        <div class="panel" style="margin-top:16px;">
+          <h3>Simple Proof</h3>
+          <ul class="clean">
+            <li>For any language <span class="math">A ∈ NL</span>, take its NL machine <span class="math">M</span>.</li>
+            <li>Build a graph whose nodes are configurations of <span class="math">M</span> on input <span class="math">w</span>.</li>
+            <li>There is an edge if <span class="math">M</span> can move from one configuration to another.</li>
+            <li><span class="math">M</span> accepts <span class="math">w</span> iff there is a path from start configuration to accept configuration.</li>
+            <li>This graph can be produced in log space, so PATH is NL-hard.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-head">
+          <div>
+            <h2><span class="math">NL = coNL</span></h2>
+            <p class="lead"><span class="math">coNL</span> means the "no" version of an NL language is also being considered. The surprise: NL can prove non-reachability too.</p>
+          </div>
+          <div class="slide-number">5</div>
+        </div>
+
+        <div class="count-layout">
+          <div class="widget" style="margin-top:0;">
+            <div class="widget-title">
+              <h3>Inductive Counting Visual</h3>
+              <span class="badge note">count reachable vertices in ≤ i steps</span>
+            </div>
+            <svg viewBox="0 0 620 300" role="img" aria-label="Counting reachable vertices graph">
+              <defs>
+                <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                  <path d="M0,0 L0,6 L9,3 z" fill="#98a7bb"></path>
+                </marker>
+              </defs>
+              <line class="edge" marker-end="url(#arrow2)" x1="94" y1="150" x2="185" y2="83"></line>
+              <line class="edge" marker-end="url(#arrow2)" x1="94" y1="150" x2="185" y2="218"></line>
+              <line class="edge" marker-end="url(#arrow2)" x1="232" y1="82" x2="330" y2="84"></line>
+              <line class="edge" marker-end="url(#arrow2)" x1="234" y1="218" x2="330" y2="218"></line>
+              <g class="node" data-count-node="S" transform="translate(70 150)"><circle r="28"></circle><text text-anchor="middle" dy="6">s</text></g>
+              <g class="node" data-count-node="A" transform="translate(210 80)"><circle r="28"></circle><text text-anchor="middle" dy="6">A</text></g>
+              <g class="node" data-count-node="B" transform="translate(210 220)"><circle r="28"></circle><text text-anchor="middle" dy="6">B</text></g>
+              <g class="node" data-count-node="C" transform="translate(355 84)"><circle r="28"></circle><text text-anchor="middle" dy="6">C</text></g>
+              <g class="node" data-count-node="D" transform="translate(355 220)"><circle r="28"></circle><text text-anchor="middle" dy="6">D</text></g>
+              <g class="node target" data-count-node="T" transform="translate(500 150)"><circle r="28"></circle><text text-anchor="middle" dy="6">t</text></g>
+            </svg>
+            <div class="step-strip" id="countSteps"></div>
+            <div class="control-row">
+              <button class="btn" id="countNext">Next count</button>
+              <button class="btn secondary" id="countReset">Reset</button>
+            </div>
+          </div>
+          <div>
+            <div class="panel tint-green">
+              <h3 id="countTitle">Reachable in ≤ 0 steps</h3>
+              <div class="reachable-list" id="reachableList"></div>
+              <p id="countMessage" style="margin:12px 0 0;">Start with only <span class="math">s</span>. The count is 1.</p>
+            </div>
+            <div class="panel" style="margin-top:12px;">
+              <h3>Simple Proof Idea</h3>
+              <ul class="clean">
+                <li>Count how many vertices are reachable from <span class="math">s</span> within <span class="math">i</span> steps.</li>
+                <li>Use that count to verify the next count for <span class="math">i+1</span> steps.</li>
+                <li>After <span class="math">n</span> steps, we know the full reachable set.</li>
+                <li>If <span class="math">t</span> is not counted as reachable, accept "no path."</li>
+                <li>Therefore PATH complement is in NL, so <span class="math">NL = coNL</span>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-head">
+          <div>
+            <h2>Hierarchy Theorems</h2>
+            <p class="lead">Diagonalization says: list all limited machines, then build a new machine that disagrees with each one on its own input.</p>
+          </div>
+          <div class="slide-number">6</div>
+        </div>
+
+        <div class="widget">
+          <div class="widget-title">
+            <h3>Diagonal Table</h3>
+            <span class="badge theorem"><span class="math">D</span> flips the diagonal answer</span>
+          </div>
+          <div class="diag-wrap">
+            <table class="diag-table" aria-label="Diagonalization table">
+              <thead>
+                <tr>
+                  <th>machine / input</th>
+                  <th>&lt;M1&gt;</th>
+                  <th>&lt;M2&gt;</th>
+                  <th>&lt;M3&gt;</th>
+                  <th>&lt;M4&gt;</th>
+                  <th>&lt;M5&gt;</th>
+                </tr>
+              </thead>
+              <tbody id="diagBody"></tbody>
+            </table>
+          </div>
+          <div class="control-row">
+            <button class="btn" id="diagNext">Flip next diagonal</button>
+            <button class="btn secondary" id="diagReset">Reset</button>
+          </div>
+          <div class="legend">
+            <span><span class="badge known">A</span> accept</span>
+            <span><span class="badge open">R</span> reject</span>
+            <span><span class="badge theorem">D flips</span> new language disagrees</span>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px;">
+          <h3>Simple Proof Idea</h3>
+          <ul class="clean">
+            <li>List all machines that use space <span class="math">f(n)</span>.</li>
+            <li>Build <span class="math">D</span> that simulates <span class="math">Mi</span> on input <span class="math">&lt;Mi&gt;</span>.</li>
+            <li><span class="math">D</span> flips <span class="math">Mi</span>'s answer.</li>
+            <li>So <span class="math">D</span> differs from every <span class="math">Mi</span> on at least one input.</li>
+            <li>Therefore <span class="math">D</span> is not in <span class="math">SPACE(f)</span>, but is in a slightly larger space class.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-head">
+          <div>
+            <h2>Known Separations</h2>
+            <p class="lead">Hierarchy theorems give real strict separations, even though many famous adjacent questions are still open.</p>
+          </div>
+          <div class="slide-number">7</div>
+        </div>
+
+        <div class="separation-grid">
+          <div class="sep">
+            <span class="badge known">known by hierarchy</span>
+            <strong>L ⊊ PSPACE</strong>
+            <p class="hint">Log-space is strictly weaker than polynomial-space.</p>
+          </div>
+          <div class="sep">
+            <span class="badge known">known by hierarchy</span>
+            <strong>P ⊊ EXPTIME</strong>
+            <p class="hint">Polynomial time is strictly weaker than exponential time.</p>
+          </div>
+          <div class="sep">
+            <span class="badge known">known by hierarchy</span>
+            <strong>PSPACE ⊊ EXPSPACE</strong>
+            <p class="hint">Polynomial space is strictly weaker than exponential space.</p>
+          </div>
+          <div class="sep">
+            <span class="badge open">open questions</span>
+            <strong>L vs NL · P vs NP · NP vs PSPACE · PSPACE vs EXPTIME</strong>
+            <p class="hint">We know containments, but not whether these particular containments are strict.</p>
+          </div>
+        </div>
+
+        <div class="panel tint-blue" style="margin-top:16px;">
+          <h3>How to say it out loud</h3>
+          <p style="margin-bottom:0;">Hierarchy theorems do not solve <span class="math">P</span> vs <span class="math">NP</span>. They do prove that if we give algorithms enough more time or enough more space, then the new class really can decide more languages.</p>
+        </div>
+      </section>
+
+      <section class="slide">
+        <div class="slide-head">
+          <div>
+            <h2>Final Summary</h2>
+            <p class="lead">The whole module in four sentences you can use at the board.</p>
+          </div>
+          <div class="slide-number">8</div>
+        </div>
+
+        <div class="summary-list">
+          <div class="summary-card">
+            <div class="num">1</div>
+            <h3>Tiny memory</h3>
+            <p><span class="math">L</span> and <span class="math">NL</span> study algorithms that use only <span class="math">O(log n)</span> work space.</p>
+          </div>
+          <div class="summary-card">
+            <div class="num">2</div>
+            <h3>Main NL problem</h3>
+            <p><span class="math">PATH</span> is the main NL-complete problem: reachability captures nondeterministic log-space.</p>
+          </div>
+          <div class="summary-card">
+            <div class="num">3</div>
+            <h3>Complement surprise</h3>
+            <p><span class="math">NL = coNL</span> means nondeterministic log-space is closed under complement.</p>
+          </div>
+          <div class="summary-card">
+            <div class="num">4</div>
+            <h3>More resources</h3>
+            <p>Hierarchy theorems prove that giving more time or space eventually gives more power.</p>
+          </div>
+        </div>
+
+        <div class="panel tint-violet" style="margin-top:18px;">
+          <h3>One-line takeaway</h3>
+          <p style="margin-bottom:0;">Module 7 connects small-memory computation to graph reachability, then uses diagonalization to prove that larger resource bounds eventually decide strictly more languages.</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="nav">
+      <button class="btn secondary" id="backBtn">Back</button>
+      <span class="hint" id="navHint">Use the tabs or arrow keys to move through the explanation.</span>
+      <button class="btn" id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const tabs = Array.from(document.querySelectorAll(".tab"));
+    const progressLabel = document.getElementById("progressLabel");
+    const progressPercent = document.getElementById("progressPercent");
+    const progressBar = document.getElementById("progressBar");
+    const backBtn = document.getElementById("backBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let slideIndex = 0;
+
+    function showSlide(index) {
+      slideIndex = Math.max(0, Math.min(slides.length - 1, index));
+      slides.forEach((slide, i) => slide.classList.toggle("active", i === slideIndex));
+      tabs.forEach((tab, i) => tab.classList.toggle("active", i === slideIndex));
+      const pct = Math.round(((slideIndex + 1) / slides.length) * 100);
+      progressLabel.textContent = `Slide ${slideIndex + 1} of ${slides.length}`;
+      progressPercent.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+      backBtn.disabled = slideIndex === 0;
+      nextBtn.disabled = slideIndex === slides.length - 1;
+    }
+
+    tabs.forEach(tab => tab.addEventListener("click", () => showSlide(Number(tab.dataset.slide))));
+    backBtn.addEventListener("click", () => showSlide(slideIndex - 1));
+    nextBtn.addEventListener("click", () => showSlide(slideIndex + 1));
+    window.addEventListener("keydown", event => {
+      if (event.key === "ArrowRight") showSlide(slideIndex + 1);
+      if (event.key === "ArrowLeft") showSlide(slideIndex - 1);
+    });
+
+    function fallbackCopy(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      textarea.remove();
+    }
+
+    document.querySelectorAll(".exam-card").forEach(card => {
+      const proofButton = card.querySelector(".proof-toggle");
+      const intuitionButton = card.querySelector(".intuition-toggle");
+      const copyButton = card.querySelector(".copy-proof");
+      const proofPanel = card.querySelector(".proof-panel");
+      const intuitionPanel = card.querySelector(".intuition-panel");
+      const status = card.querySelector(".copy-status");
+
+      proofButton.addEventListener("click", () => {
+        const nextHidden = !proofPanel.hidden;
+        proofPanel.hidden = nextHidden;
+        proofButton.textContent = nextHidden ? "Show Proof" : "Hide Proof";
+      });
+
+      intuitionButton.addEventListener("click", () => {
+        const nextHidden = !intuitionPanel.hidden;
+        intuitionPanel.hidden = nextHidden;
+        intuitionButton.textContent = nextHidden ? "Show Intuition" : "Hide Intuition";
+      });
+
+      copyButton.addEventListener("click", async () => {
+        const title = card.dataset.title;
+        const lines = Array.from(card.querySelectorAll(".proof-panel li")).map((li, index) => `${index + 1}. ${li.innerText.trim()}`);
+        const intuition = card.querySelector(".intuition-panel").innerText.trim();
+        const text = `${title}\nProof\n${lines.join("\n")}\n${intuition}`;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            fallbackCopy(text);
+          }
+          status.textContent = "Copied.";
+          setTimeout(() => { status.textContent = ""; }, 1600);
+        } catch (error) {
+          status.textContent = "Copy failed; select the proof text manually.";
+        }
+      });
+    });
+
+    const inputCells = document.getElementById("inputCells");
+    const workCells = document.getElementById("workCells");
+    const sizeSlider = document.getElementById("sizeSlider");
+    const nValue = document.getElementById("nValue");
+    const logValue = document.getElementById("logValue");
+    const spaceMeter = document.getElementById("spaceMeter");
+    const memoryMessage = document.getElementById("memoryMessage");
+    const memoryStep = document.getElementById("memoryStep");
+    let pointer = 0;
+
+    function renderMemory() {
+      const n = Number(sizeSlider.value);
+      const log = Math.ceil(Math.log2(n));
+      nValue.textContent = n;
+      logValue.textContent = log;
+      inputCells.innerHTML = "";
+      workCells.innerHTML = "";
+      const visibleInput = 16;
+      for (let i = 0; i < visibleInput; i += 1) {
+        const cell = document.createElement("div");
+        cell.className = "cell" + (i === pointer % visibleInput ? " reading" : "");
+        cell.textContent = i + 1;
+        inputCells.appendChild(cell);
+      }
+      for (let i = 0; i < 16; i += 1) {
+        const cell = document.createElement("div");
+        cell.className = "cell" + (i < log ? " used" : "");
+        cell.textContent = i < log ? "w" : "";
+        workCells.appendChild(cell);
+      }
+      spaceMeter.style.width = `${(log / 16) * 100}%`;
+      memoryMessage.innerHTML = `For input length <strong>${n}</strong>, a log-space machine gets about <strong>${log}</strong> work cells in this toy picture. The input tape can be scanned, but not overwritten.`;
+    }
+
+    sizeSlider.addEventListener("input", renderMemory);
+    memoryStep.addEventListener("click", () => {
+      pointer += 1;
+      renderMemory();
+    });
+
+    const graph = {
+      S: ["A", "B"],
+      A: ["C", "D"],
+      B: ["D"],
+      C: ["T"],
+      D: ["T"],
+      T: []
+    };
+    let pathState = { current: "S", steps: 0, visited: ["S"], done: false };
+    const pathChoices = document.getElementById("pathChoices");
+    const currentVertex = document.getElementById("currentVertex");
+    const stepCounter = document.getElementById("stepCounter");
+    const pathStatus = document.getElementById("pathStatus");
+
+    function renderPath() {
+      document.querySelectorAll("[data-node]").forEach(node => {
+        const name = node.dataset.node;
+        node.classList.toggle("current", name === pathState.current && !pathState.done);
+        node.classList.toggle("visited", pathState.visited.includes(name) && name !== pathState.current && name !== "T");
+        node.classList.toggle("target", name === "T");
+      });
+      document.querySelectorAll("[data-edge]").forEach(edge => {
+        const [from, to] = edge.dataset.edge.split(",");
+        const live = pathState.visited.some((node, idx) => node === to && pathState.visited[idx - 1] === from);
+        edge.classList.toggle("live", live);
+      });
+      currentVertex.textContent = pathState.current === "S" ? "s" : pathState.current === "T" ? "t" : pathState.current;
+      stepCounter.textContent = `${pathState.steps} / n`;
+      pathChoices.innerHTML = "";
+      graph[pathState.current].forEach(next => {
+        const button = document.createElement("button");
+        button.className = "choice";
+        button.textContent = `guess ${next === "T" ? "t" : next}`;
+        button.disabled = pathState.done;
+        button.addEventListener("click", () => {
+          pathState.current = next;
+          pathState.steps += 1;
+          pathState.visited.push(next);
+          if (next === "T") {
+            pathState.done = true;
+            pathStatus.innerHTML = "Reached <span class='math'>t</span>. This branch accepts, using only current vertex plus a counter.";
+          } else {
+            pathStatus.textContent = "Good. The machine forgets the old path details and stores only the new current vertex and counter.";
+          }
+          renderPath();
+        });
+        pathChoices.appendChild(button);
+      });
+      if (pathState.current === "T") {
+        pathChoices.innerHTML = "<div class='badge known'>accept</div>";
+      }
+    }
+
+    document.getElementById("pathReset").addEventListener("click", () => {
+      pathState = { current: "S", steps: 0, visited: ["S"], done: false };
+      pathStatus.textContent = "Choose one outgoing edge. That is the nondeterministic guess.";
+      renderPath();
+    });
+
+    const countGraph = {
+      S: ["A", "B"],
+      A: ["C"],
+      B: ["D"],
+      C: ["T"],
+      D: [],
+      T: []
+    };
+    const countNodes = ["S", "A", "B", "C", "D", "T"];
+    let countStep = 0;
+    const countSteps = document.getElementById("countSteps");
+    const reachableList = document.getElementById("reachableList");
+    const countTitle = document.getElementById("countTitle");
+    const countMessage = document.getElementById("countMessage");
+
+    function reachableWithin(k) {
+      const reached = new Set(["S"]);
+      let frontier = new Set(["S"]);
+      for (let i = 0; i < k; i += 1) {
+        const next = new Set(frontier);
+        frontier.forEach(node => (countGraph[node] || []).forEach(v => next.add(v)));
+        next.forEach(v => reached.add(v));
+        frontier = next;
+      }
+      return reached;
+    }
+
+    function renderCount() {
+      const reached = reachableWithin(countStep);
+      countTitle.textContent = `Reachable in ≤ ${countStep} steps`;
+      reachableList.innerHTML = "";
+      countNodes.forEach(node => {
+        const item = document.createElement("div");
+        item.className = "reachable" + (reached.has(node) ? " on" : "");
+        if (node === "T" && countStep === countNodes.length && !reached.has(node)) {
+          item.className += " target-missing";
+        }
+        item.textContent = node === "S" ? "s" : node === "T" ? "t" : node;
+        reachableList.appendChild(item);
+      });
+      document.querySelectorAll("[data-count-node]").forEach(node => {
+        const name = node.dataset.countNode;
+        node.classList.toggle("visited", reached.has(name) && name !== "T");
+        node.classList.toggle("target", name === "T");
+        node.classList.toggle("current", reached.has(name) && name === "T");
+      });
+      countSteps.innerHTML = "";
+      for (let i = 0; i <= countNodes.length; i += 1) {
+        const dot = document.createElement("div");
+        dot.className = "step-dot" + (i === countStep ? " active" : "");
+        dot.textContent = `≤${i}`;
+        countSteps.appendChild(dot);
+      }
+      const names = Array.from(reached).map(v => v === "S" ? "s" : v === "T" ? "t" : v).join(", ");
+      const verdict = countStep === countNodes.length
+        ? (reached.has("T") ? "After n steps, t is reachable, so this graph is a yes instance of PATH." : "After n steps, t is not reachable, so the complement accepts.")
+        : `Current count: ${reached.size}. Reachable set: ${names}.`;
+      countMessage.textContent = verdict;
+      document.getElementById("countNext").disabled = countStep === countNodes.length;
+    }
+
+    document.getElementById("countNext").addEventListener("click", () => {
+      countStep = Math.min(countNodes.length, countStep + 1);
+      renderCount();
+    });
+    document.getElementById("countReset").addEventListener("click", () => {
+      countStep = 0;
+      renderCount();
+    });
+
+    const diagAnswers = [
+      ["A", "R", "A", "A", "R"],
+      ["R", "A", "R", "A", "A"],
+      ["A", "A", "R", "R", "A"],
+      ["R", "R", "A", "A", "R"],
+      ["A", "R", "R", "A", "R"]
+    ];
+    let diagStep = 0;
+    const diagBody = document.getElementById("diagBody");
+
+    function renderDiag() {
+      diagBody.innerHTML = "";
+      diagAnswers.forEach((row, i) => {
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.textContent = `M${i + 1}`;
+        tr.appendChild(th);
+        row.forEach((answer, j) => {
+          const td = document.createElement("td");
+          td.textContent = answer;
+          if (i === j) td.classList.add("diagonal");
+          if (i === j && i < diagStep) {
+            td.classList.add("flip");
+            td.textContent = answer === "A" ? "D=R" : "D=A";
+          }
+          tr.appendChild(td);
+        });
+        diagBody.appendChild(tr);
+      });
+      document.getElementById("diagNext").disabled = diagStep === diagAnswers.length;
+    }
+
+    document.getElementById("diagNext").addEventListener("click", () => {
+      diagStep = Math.min(diagAnswers.length, diagStep + 1);
+      renderDiag();
+    });
+    document.getElementById("diagReset").addEventListener("click", () => {
+      diagStep = 0;
+      renderDiag();
+    });
+
+    renderMemory();
+    renderPath();
+    renderCount();
+    renderDiag();
+    showSlide(0);
+  </script>
+</body>
+</html>
